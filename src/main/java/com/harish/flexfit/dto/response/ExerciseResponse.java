@@ -28,6 +28,6 @@ public class ExerciseResponse {
 
     private List<String> equipmentNames;
 
-    private String thumbnailKey;
-    private String videoKey;
+    private String thumbnailUrl;
+    private String videoUrl;
 }

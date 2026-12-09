@@ -15,6 +15,7 @@ import com.harish.flexfit.enums.MuscleGroup;
 import com.harish.flexfit.exception.BadRequestException;
 import com.harish.flexfit.repo.ExerciseRepository;
 import com.harish.flexfit.service.ExerciseService;
+import com.harish.flexfit.util.ExerciseMediaUrlBuilder;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -23,6 +24,9 @@ import lombok.extern.slf4j.Slf4j;
 public class ExerciseServiceImpl implements ExerciseService {
     @Autowired
     private ExerciseRepository exerciseRepository;
+
+    @Autowired
+    private ExerciseMediaUrlBuilder mediaUrlBuilder;
 
     @Override
     public List<ExerciseResponse> getAllExercises() {
@@ -105,8 +109,8 @@ public class ExerciseServiceImpl implements ExerciseService {
                 .category(exercise.getCategory())
                 .measurementType(exercise.getMeasurementType())
                 .equipmentNames(equipmentNames)
-                .thumbnailKey(exercise.getThumbnailKey())
-                .videoKey(exercise.getVideoKey())
+                .thumbnailUrl(mediaUrlBuilder.buildThumbnailUrl(exercise))
+                .videoUrl(mediaUrlBuilder.buildVideoUrl(exercise))
                 .build();
     }
 }

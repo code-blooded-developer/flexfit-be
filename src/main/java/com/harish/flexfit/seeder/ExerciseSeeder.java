@@ -43,7 +43,7 @@ public class ExerciseSeeder implements CommandLineRunner {
         List<Exercise> exercises = List.of(
 
                 // 🔥 CHEST — 23 exercises
-                create("Push Up", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS),
+                create("Push Up", "push-up", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -55,7 +55,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your body in one straight line
                         """),
 
-                create("Bench Press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS),
+                create("Bench Press", "bench-press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell", "Bench"),
                         """
@@ -67,7 +67,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Press back up until your arms are straight
                         """),
 
-                create("Incline Barbell Press", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
+                create("Incline Barbell Press", "incline-barbell-press", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell", "Adjustable Bench"),
                         """
@@ -79,7 +79,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Press up until your arms are straight
                         """),
 
-                create("Incline Dumbbell Press", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
+                create("Incline Dumbbell Press", "incline-dumbbell-press", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Adjustable Bench"),
                         """
@@ -91,7 +91,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Do not let your shoulders roll forward
                         """),
 
-                create("Decline Barbell Press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS),
+                create("Decline Barbell Press", "decline-barbell-press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell", "Bench"),
                         """
@@ -103,7 +103,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your hips on the bench throughout
                         """),
 
-                create("Decline Dumbbell Press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS),
+                create("Decline Dumbbell Press", "decline-dumbbell-press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Bench"),
                         """
@@ -115,7 +115,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your wrists stacked over your elbows
                         """),
 
-                create("Dumbbell Bench Press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS),
+                create("Dumbbell Bench Press", "dumbbell-bench-press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Bench"),
                         """
@@ -127,7 +127,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your shoulder blades pinned back
                         """),
 
-                create("Dumbbell Fly", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
+                create("Dumbbell Fly", "dumbbell-fly", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Bench"),
                         """
@@ -139,7 +139,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Squeeze your chest to bring them back together
                         """),
 
-                create("Incline Dumbbell Fly", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
+                create("Incline Dumbbell Fly", "incline-dumbbell-fly", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Adjustable Bench"),
                         """
@@ -151,7 +151,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Squeeze your chest to bring them together
                         """),
 
-                create("Cable Crossover", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
+                create("Cable Crossover", "cable-crossover", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Crossover Machine"),
                         """
@@ -163,7 +163,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly until you feel a stretch
                         """),
 
-                create("Low-to-High Cable Fly", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
+                create("Low-to-High Cable Fly", "low-to-high-cable-fly", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Crossover Machine"),
                         """
@@ -175,7 +175,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly along the same path
                         """),
 
-                create("High-to-Low Cable Fly", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
+                create("High-to-Low Cable Fly", "high-to-low-cable-fly", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Crossover Machine"),
                         """
@@ -187,7 +187,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly to the start
                         """),
 
-                create("Chest Press Machine", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS),
+                create("Chest Press Machine", "chest-press-machine", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Chest Press Machine"),
                         """
@@ -199,7 +199,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your back flat against the pad
                         """),
 
-                create("Pec Deck Fly", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
+                create("Pec Deck Fly", "pec-deck-fly", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Pec Deck Machine"),
                         """
@@ -211,7 +211,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Open slowly until you feel a stretch
                         """),
 
-                create("Decline Push Up", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
+                create("Decline Push Up", "decline-push-up", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Box"),
                         """
@@ -223,7 +223,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your elbows at about 45 degrees
                         """),
 
-                create("Wide Push Up", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
+                create("Wide Push Up", "wide-push-up", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -235,7 +235,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Press back up without flaring your elbows
                         """),
 
-                create("Diamond Push Up", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS),
+                create("Diamond Push Up", "diamond-push-up", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -247,7 +247,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Press back up until your arms are straight
                         """),
 
-                create("Dip (Chest)", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS),
+                create("Dip (Chest)", "dip-chest", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Dip Station"),
                         """
@@ -259,7 +259,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Press back up to straight arms
                         """),
 
-                create("Svend Press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS),
+                create("Svend Press", "svend-press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Weight Plate"),
                         """
@@ -271,7 +271,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your elbows slightly bent
                         """),
 
-                create("Landmine Press", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
+                create("Landmine Press", "landmine-press", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Landmine", "Weight Plate"),
                         """
@@ -283,7 +283,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly to your shoulder
                         """),
 
-                create("Hex Press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS),
+                create("Hex Press", "hex-press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Bench"),
                         """
@@ -295,7 +295,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Do not let the weights drift apart
                         """),
 
-                create("Smith Machine Bench Press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS),
+                create("Smith Machine Bench Press", "smith-machine-bench-press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Smith Machine", "Bench"),
                         """
@@ -307,7 +307,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your shoulder blades squeezed together
                         """),
 
-                create("Dumbbell Pullover", MuscleGroup.CHEST, List.of(MuscleGroup.BACK, MuscleGroup.TRICEPS),
+                create("Dumbbell Pullover", "dumbbell-pullover", MuscleGroup.CHEST, List.of(MuscleGroup.BACK, MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Bench"),
                         """
@@ -320,7 +320,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 BACK — 17 exercises
-                create("Pull Up", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS, MuscleGroup.SHOULDERS),
+                create("Pull Up", "pull-up", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS, MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Pull-up Bar"),
                         """
@@ -332,7 +332,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Avoid kipping or swinging
                         """),
 
-                create("Chin Up", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
+                create("Chin Up", "chin-up", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Pull-up Bar"),
                         """
@@ -344,7 +344,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your ribs down and avoid swinging
                         """),
 
-                create("Wide-Grip Pull Up", MuscleGroup.BACK, List.of(MuscleGroup.SHOULDERS, MuscleGroup.BICEPS),
+                create("Wide-Grip Pull Up", "wide-grip-pull-up", MuscleGroup.BACK, List.of(MuscleGroup.SHOULDERS, MuscleGroup.BICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Pull-up Bar"),
                         """
@@ -356,7 +356,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Avoid swinging or using momentum
                         """),
 
-                create("Lat Pulldown", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
+                create("Lat Pulldown", "lat-pulldown", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -368,7 +368,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your torso upright throughout
                         """),
 
-                create("Close-Grip Lat Pulldown", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
+                create("Close-Grip Lat Pulldown", "close-grip-lat-pulldown", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -380,7 +380,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Avoid leaning back to move the weight
                         """),
 
-                create("Barbell Row (Overhand)", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS, MuscleGroup.HAMSTRINGS),
+                create("Barbell Row (Overhand)", "barbell-row-overhand", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS, MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell"),
                         """
@@ -392,7 +392,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your torso still for the whole set
                         """),
 
-                create("Barbell Row (Underhand)", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
+                create("Barbell Row (Underhand)", "barbell-row-underhand", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell"),
                         """
@@ -404,7 +404,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly without rounding your back
                         """),
 
-                create("Dumbbell Row", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
+                create("Dumbbell Row", "dumbbell-row", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Bench"),
                         """
@@ -416,7 +416,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your back flat and hips square
                         """),
 
-                create("Seated Cable Row", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
+                create("Seated Cable Row", "seated-cable-row", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Seated Row Machine"),
                         """
@@ -428,7 +428,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly until your arms are straight
                         """),
 
-                create("Single-Arm Cable Row", MuscleGroup.BACK, List.of(MuscleGroup.CORE),
+                create("Single-Arm Cable Row", "single-arm-cable-row", MuscleGroup.BACK, List.of(MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -440,7 +440,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly and repeat on the other side
                         """),
 
-                create("T-Bar Row", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS, MuscleGroup.SHOULDERS),
+                create("T-Bar Row", "t-bar-row", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS, MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Landmine", "Weight Plate"),
                         """
@@ -452,7 +452,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly until your arms are straight
                         """),
 
-                create("Straight-Arm Pulldown", MuscleGroup.BACK, List.of(MuscleGroup.TRICEPS, MuscleGroup.CORE),
+                create("Straight-Arm Pulldown", "straight-arm-pulldown", MuscleGroup.BACK, List.of(MuscleGroup.TRICEPS, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -464,7 +464,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly to shoulder height
                         """),
 
-                create("Face Pull", MuscleGroup.BACK, List.of(MuscleGroup.SHOULDERS),
+                create("Face Pull", "face-pull", MuscleGroup.BACK, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -476,7 +476,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly with control
                         """),
 
-                create("Inverted Row", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
+                create("Inverted Row", "inverted-row", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Smith Machine"),
                         """
@@ -488,7 +488,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your hips from sagging
                         """),
 
-                create("Hyperextension", MuscleGroup.BACK, List.of(MuscleGroup.GLUTES, MuscleGroup.HAMSTRINGS),
+                create("Hyperextension", "hyperextension", MuscleGroup.BACK, List.of(MuscleGroup.GLUTES, MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Hyperextension Bench"),
                         """
@@ -500,7 +500,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Do not arch past a straight line
                         """),
 
-                create("Back Extension", MuscleGroup.BACK, List.of(MuscleGroup.GLUTES),
+                create("Back Extension", "back-extension", MuscleGroup.BACK, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Back Extension Bench"),
                         """
@@ -511,7 +511,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Stop at the top, do not arch past neutral
                         """),
 
-                create("Rack Pull", MuscleGroup.BACK, List.of(MuscleGroup.GLUTES, MuscleGroup.HAMSTRINGS),
+                create("Rack Pull", "rack-pull", MuscleGroup.BACK, List.of(MuscleGroup.GLUTES, MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell", "Squat Rack"),
                         """
@@ -524,7 +524,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 SHOULDERS — 17 exercises
-                create("Overhead Press (Barbell)", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS, MuscleGroup.CORE),
+                create("Overhead Press (Barbell)", "overhead-press-barbell", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS, MuscleGroup.CORE),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell"),
                         """
@@ -536,7 +536,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lock out with the bar over your ears
                         """),
 
-                create("Dumbbell Shoulder Press", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
+                create("Dumbbell Shoulder Press", "dumbbell-shoulder-press", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Adjustable Bench"),
                         """
@@ -548,7 +548,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to shoulder height
                         """),
 
-                create("Arnold Press", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
+                create("Arnold Press", "arnold-press", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Bench"),
                         """
@@ -560,7 +560,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your ribs down throughout
                         """),
 
-                create("Lateral Raise", MuscleGroup.SHOULDERS, List.of(),
+                create("Lateral Raise", "lateral-raise", MuscleGroup.SHOULDERS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell"),
                         """
@@ -572,7 +572,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly without swinging
                         """),
 
-                create("Cable Lateral Raise", MuscleGroup.SHOULDERS, List.of(),
+                create("Cable Lateral Raise", "cable-lateral-raise", MuscleGroup.SHOULDERS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -584,7 +584,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly and switch sides
                         """),
 
-                create("Front Raise", MuscleGroup.SHOULDERS, List.of(),
+                create("Front Raise", "front-raise", MuscleGroup.SHOULDERS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell"),
                         """
@@ -596,7 +596,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly with control
                         """),
 
-                create("Cable Front Raise", MuscleGroup.SHOULDERS, List.of(),
+                create("Cable Front Raise", "cable-front-raise", MuscleGroup.SHOULDERS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -608,7 +608,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly with control
                         """),
 
-                create("Reverse Fly (Dumbbell)", MuscleGroup.SHOULDERS, List.of(MuscleGroup.BACK),
+                create("Reverse Fly (Dumbbell)", "reverse-fly-dumbbell", MuscleGroup.SHOULDERS, List.of(MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Bench"),
                         """
@@ -620,7 +620,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly with control
                         """),
 
-                create("Reverse Fly (Cable)", MuscleGroup.SHOULDERS, List.of(MuscleGroup.BACK),
+                create("Reverse Fly (Cable)", "reverse-fly-cable", MuscleGroup.SHOULDERS, List.of(MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -632,7 +632,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly to the start
                         """),
 
-                create("Upright Row (Barbell)", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
+                create("Upright Row (Barbell)", "upright-row-barbell", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell"),
                         """
@@ -644,7 +644,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly with control
                         """),
 
-                create("Upright Row (Cable)", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
+                create("Upright Row (Cable)", "upright-row-cable", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -656,7 +656,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly with control
                         """),
 
-                create("Shoulder Press Machine", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
+                create("Shoulder Press Machine", "shoulder-press-machine", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Shoulder Press Machine"),
                         """
@@ -668,7 +668,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to shoulder height
                         """),
 
-                create("Lateral Raise Machine", MuscleGroup.SHOULDERS, List.of(),
+                create("Lateral Raise Machine", "lateral-raise-machine", MuscleGroup.SHOULDERS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Lateral Raise Machine"),
                         """
@@ -680,7 +680,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly to the start
                         """),
 
-                create("Push Press", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS, MuscleGroup.LEGS),
+                create("Push Press", "push-press", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS, MuscleGroup.LEGS),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell"),
                         """
@@ -692,7 +692,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower the bar back to your shoulders
                         """),
 
-                create("Single-Arm Dumbbell Press", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS, MuscleGroup.CORE),
+                create("Single-Arm Dumbbell Press", "single-arm-dumbbell-press", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS, MuscleGroup.CORE),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Dumbbell"),
                         """
@@ -704,7 +704,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Complete your reps, then switch sides
                         """),
 
-                create("Pike Push Up", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
+                create("Pike Push Up", "pike-push-up", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -716,7 +716,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your legs as straight as you can
                         """),
 
-                create("Handstand Push Up", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
+                create("Handstand Push Up", "handstand-push-up", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -729,7 +729,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 BICEPS — 14 exercises
-                create("Barbell Curl", MuscleGroup.BICEPS, List.of(),
+                create("Barbell Curl", "barbell-curl", MuscleGroup.BICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("EZ Bar"),
                         """
@@ -741,7 +741,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to straight arms
                         """),
 
-                create("Dumbbell Curl", MuscleGroup.BICEPS, List.of(),
+                create("Dumbbell Curl", "dumbbell-curl", MuscleGroup.BICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell"),
                         """
@@ -753,7 +753,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to straight arms
                         """),
 
-                create("Hammer Curl", MuscleGroup.BICEPS, List.of(),
+                create("Hammer Curl", "hammer-curl", MuscleGroup.BICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell"),
                         """
@@ -765,7 +765,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to straight arms
                         """),
 
-                create("Reverse Curl", MuscleGroup.BICEPS, List.of(),
+                create("Reverse Curl", "reverse-curl", MuscleGroup.BICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("EZ Bar"),
                         """
@@ -777,7 +777,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to straight arms
                         """),
 
-                create("Preacher Curl (Barbell)", MuscleGroup.BICEPS, List.of(),
+                create("Preacher Curl (Barbell)", "preacher-curl-barbell", MuscleGroup.BICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("EZ Bar", "Preacher Curl Bench"),
                         """
@@ -789,7 +789,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly without locking out hard
                         """),
 
-                create("Preacher Curl (Dumbbell)", MuscleGroup.BICEPS, List.of(),
+                create("Preacher Curl (Dumbbell)", "preacher-curl-dumbbell", MuscleGroup.BICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Preacher Curl Bench"),
                         """
@@ -801,7 +801,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly and switch arms
                         """),
 
-                create("Cable Bicep Curl", MuscleGroup.BICEPS, List.of(),
+                create("Cable Bicep Curl", "cable-bicep-curl", MuscleGroup.BICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -813,7 +813,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to straight arms
                         """),
 
-                create("Cable Hammer Curl", MuscleGroup.BICEPS, List.of(),
+                create("Cable Hammer Curl", "cable-hammer-curl", MuscleGroup.BICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -825,7 +825,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to straight arms
                         """),
 
-                create("Concentration Curl", MuscleGroup.BICEPS, List.of(),
+                create("Concentration Curl", "concentration-curl", MuscleGroup.BICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Bench"),
                         """
@@ -837,7 +837,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly and switch arms
                         """),
 
-                create("Incline Dumbbell Curl", MuscleGroup.BICEPS, List.of(),
+                create("Incline Dumbbell Curl", "incline-dumbbell-curl", MuscleGroup.BICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Adjustable Bench"),
                         """
@@ -849,7 +849,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to a full stretch
                         """),
 
-                create("Spider Curl", MuscleGroup.BICEPS, List.of(),
+                create("Spider Curl", "spider-curl", MuscleGroup.BICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Adjustable Bench"),
                         """
@@ -861,7 +861,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to a full stretch
                         """),
 
-                create("Biceps Curl Machine", MuscleGroup.BICEPS, List.of(),
+                create("Biceps Curl Machine", "biceps-curl-machine", MuscleGroup.BICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Biceps Curl Machine"),
                         """
@@ -873,7 +873,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to straight arms
                         """),
 
-                create("21s Curl", MuscleGroup.BICEPS, List.of(),
+                create("21s Curl", "21s-curl", MuscleGroup.BICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("EZ Bar"),
                         """
@@ -885,7 +885,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Finish with seven full reps
                         """),
 
-                create("Zottman Curl", MuscleGroup.BICEPS, List.of(MuscleGroup.FULL_BODY),
+                create("Zottman Curl", "zottman-curl", MuscleGroup.BICEPS, List.of(MuscleGroup.FULL_BODY),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell"),
                         """
@@ -898,7 +898,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 TRICEPS — 12 exercises
-                create("Tricep Pushdown", MuscleGroup.TRICEPS, List.of(),
+                create("Tricep Pushdown", "tricep-pushdown", MuscleGroup.TRICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -910,7 +910,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly to 90 degrees
                         """),
 
-                create("Overhead Tricep Extension (Dumbbell)", MuscleGroup.TRICEPS, List.of(),
+                create("Overhead Tricep Extension (Dumbbell)", "overhead-tricep-extension-dumbbell", MuscleGroup.TRICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell"),
                         """
@@ -922,7 +922,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your ribs down throughout
                         """),
 
-                create("Overhead Tricep Extension (Cable)", MuscleGroup.TRICEPS, List.of(),
+                create("Overhead Tricep Extension (Cable)", "overhead-tricep-extension-cable", MuscleGroup.TRICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -934,7 +934,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly behind your head
                         """),
 
-                create("Close-Grip Bench Press", MuscleGroup.TRICEPS, List.of(MuscleGroup.CHEST, MuscleGroup.SHOULDERS),
+                create("Close-Grip Bench Press", "close-grip-bench-press", MuscleGroup.TRICEPS, List.of(MuscleGroup.CHEST, MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell", "Bench"),
                         """
@@ -946,7 +946,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your wrists straight throughout
                         """),
 
-                create("Skull Crushers", MuscleGroup.TRICEPS, List.of(),
+                create("Skull Crushers", "skull-crushers", MuscleGroup.TRICEPS, List.of(),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("EZ Bar", "Bench"),
                         """
@@ -958,7 +958,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Extend your arms back to the start
                         """),
 
-                create("Dip (Tricep)", MuscleGroup.TRICEPS, List.of(MuscleGroup.CHEST, MuscleGroup.SHOULDERS),
+                create("Dip (Tricep)", "dip-tricep", MuscleGroup.TRICEPS, List.of(MuscleGroup.CHEST, MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Dip Station"),
                         """
@@ -970,7 +970,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your elbows close to your body
                         """),
 
-                create("Bench Dip", MuscleGroup.TRICEPS, List.of(MuscleGroup.SHOULDERS),
+                create("Bench Dip", "bench-dip", MuscleGroup.TRICEPS, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Bench"),
                         """
@@ -982,7 +982,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your back close to the bench
                         """),
 
-                create("Tricep Kickback", MuscleGroup.TRICEPS, List.of(),
+                create("Tricep Kickback", "tricep-kickback", MuscleGroup.TRICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Bench"),
                         """
@@ -994,7 +994,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly and switch arms
                         """),
 
-                create("Cable Overhead Extension", MuscleGroup.TRICEPS, List.of(),
+                create("Cable Overhead Extension", "cable-overhead-extension", MuscleGroup.TRICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -1006,7 +1006,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly behind your head
                         """),
 
-                create("Triceps Pushdown Machine", MuscleGroup.TRICEPS, List.of(),
+                create("Triceps Pushdown Machine", "triceps-pushdown-machine", MuscleGroup.TRICEPS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Triceps Pushdown Machine"),
                         """
@@ -1018,7 +1018,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly to the start
                         """),
 
-                create("JM Press", MuscleGroup.TRICEPS, List.of(MuscleGroup.CHEST),
+                create("JM Press", "jm-press", MuscleGroup.TRICEPS, List.of(MuscleGroup.CHEST),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell", "Bench"),
                         """
@@ -1031,7 +1031,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 LEGS — 19 exercises
-                create("Squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Squat", "squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell"),
                         """
@@ -1043,7 +1043,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Drive up through your whole foot
                         """),
 
-                create("Lunges", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Lunges", "lunges", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -1055,7 +1055,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Repeat and switch legs
                         """),
 
-                create("Leg Press", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
+                create("Leg Press", "leg-press", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Leg Press Machine"),
                         """
@@ -1067,7 +1067,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Press back up without locking your knees
                         """),
 
-                create("Leg Extension", MuscleGroup.LEGS, List.of(),
+                create("Leg Extension", "leg-extension", MuscleGroup.LEGS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Leg Extension Machine"),
                         """
@@ -1079,7 +1079,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly without dropping the weight
                         """),
 
-                create("Hack Squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
+                create("Hack Squat", "hack-squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Hack Squat Machine"),
                         """
@@ -1091,7 +1091,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Press up through your whole foot
                         """),
 
-                create("Bulgarian Split Squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Bulgarian Split Squat", "bulgarian-split-squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Bench"),
                         """
@@ -1103,7 +1103,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Press up through your front heel
                         """),
 
-                create("Goblet Squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Goblet Squat", "goblet-squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Dumbbell"),
                         """
@@ -1115,7 +1115,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Drive up through your heels
                         """),
 
-                create("Front Squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Front Squat", "front-squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell", "Squat Rack"),
                         """
@@ -1127,7 +1127,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Drive up through your heels
                         """),
 
-                create("Box Squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.HAMSTRINGS),
+                create("Box Squat", "box-squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell", "Box", "Squat Rack"),
                         """
@@ -1139,7 +1139,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Drive up through your heels to stand
                         """),
 
-                create("Pistol Squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Pistol Squat", "pistol-squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -1151,7 +1151,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Press up to standing and switch legs
                         """),
 
-                create("Reverse Lunge", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Reverse Lunge", "reverse-lunge", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -1163,7 +1163,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Repeat and switch legs
                         """),
 
-                create("Side Lunge", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
+                create("Side Lunge", "side-lunge", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -1175,7 +1175,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Repeat and switch sides
                         """),
 
-                create("Curtsy Lunge", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
+                create("Curtsy Lunge", "curtsy-lunge", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -1187,7 +1187,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Repeat and switch sides
                         """),
 
-                create("Step Up", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.HAMSTRINGS),
+                create("Step Up", "step-up", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Box"),
                         """
@@ -1199,7 +1199,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Complete your reps, then switch legs
                         """),
 
-                create("Sissy Squat", MuscleGroup.LEGS, List.of(MuscleGroup.CORE),
+                create("Sissy Squat", "sissy-squat", MuscleGroup.LEGS, List.of(MuscleGroup.CORE),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -1211,7 +1211,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Press back up to standing
                         """),
 
-                create("Smith Machine Squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
+                create("Smith Machine Squat", "smith-machine-squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Smith Machine"),
                         """
@@ -1223,7 +1223,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Drive up through your heels
                         """),
 
-                create("Single-Leg Leg Press", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
+                create("Single-Leg Leg Press", "single-leg-leg-press", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Leg Press Machine"),
                         """
@@ -1235,7 +1235,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Complete your reps, then switch legs
                         """),
 
-                create("Hip Adductor Machine", MuscleGroup.LEGS, List.of(),
+                create("Hip Adductor Machine", "hip-adductor-machine", MuscleGroup.LEGS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Hip Adductor Machine"),
                         """
@@ -1247,7 +1247,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly to the start
                         """),
 
-                create("Hip Abductor Machine", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
+                create("Hip Abductor Machine", "hip-abductor-machine", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Hip Abductor Machine"),
                         """
@@ -1260,7 +1260,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 GLUTES & HAMSTRINGS — 14 exercises
-                create("Romanian Deadlift", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.GLUTES, MuscleGroup.BACK),
+                create("Romanian Deadlift", "romanian-deadlift", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.GLUTES, MuscleGroup.BACK),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell"),
                         """
@@ -1272,7 +1272,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Drive your hips forward to stand tall
                         """),
 
-                create("Hip Thrust", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS),
+                create("Hip Thrust", "hip-thrust", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Barbell", "Bench"),
                         """
@@ -1284,7 +1284,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Squeeze your glutes, then lower with control
                         """),
 
-                create("Glute Ham Raise", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS),
+                create("Glute Ham Raise", "glute-ham-raise", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Glute Ham Developer"),
                         """
@@ -1296,7 +1296,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your hips extended the whole time
                         """),
 
-                create("Cable Pull-Through", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS),
+                create("Cable Pull-Through", "cable-pull-through", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -1308,7 +1308,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Squeeze your glutes at the top
                         """),
 
-                create("Kettlebell Swing", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS, MuscleGroup.CORE),
+                create("Kettlebell Swing", "kettlebell-swing", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS, MuscleGroup.CORE),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Kettlebell"),
                         """
@@ -1320,7 +1320,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Guide it back down and repeat
                         """),
 
-                create("Single-Leg Romanian Deadlift", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Single-Leg Romanian Deadlift", "single-leg-romanian-deadlift", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Dumbbell"),
                         """
@@ -1332,7 +1332,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return by driving your hip forward
                         """),
 
-                create("Standing Leg Curl", MuscleGroup.HAMSTRINGS, List.of(),
+                create("Standing Leg Curl", "standing-leg-curl", MuscleGroup.HAMSTRINGS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Leg Curl Machine"),
                         """
@@ -1344,7 +1344,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly and repeat on both legs
                         """),
 
-                create("Lying Leg Curl", MuscleGroup.HAMSTRINGS, List.of(),
+                create("Lying Leg Curl", "lying-leg-curl", MuscleGroup.HAMSTRINGS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Leg Curl Machine"),
                         """
@@ -1356,7 +1356,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly until your legs are straight
                         """),
 
-                create("Seated Leg Curl", MuscleGroup.HAMSTRINGS, List.of(),
+                create("Seated Leg Curl", "seated-leg-curl", MuscleGroup.HAMSTRINGS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Leg Curl Machine"),
                         """
@@ -1368,7 +1368,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly without letting the weight drop
                         """),
 
-                create("Nordic Hamstring Curl", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.GLUTES),
+                create("Nordic Hamstring Curl", "nordic-hamstring-curl", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -1380,7 +1380,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Pull back up using your hamstrings
                         """),
 
-                create("Reverse Hyperextension", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS, MuscleGroup.BACK),
+                create("Reverse Hyperextension", "reverse-hyperextension", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS, MuscleGroup.BACK),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Hyperextension Bench"),
                         """
@@ -1392,7 +1392,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly without swinging
                         """),
 
-                create("Dumbbell Hip Thrust", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS),
+                create("Dumbbell Hip Thrust", "dumbbell-hip-thrust", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell", "Bench"),
                         """
@@ -1404,7 +1404,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Squeeze your glutes, then lower slowly
                         """),
 
-                create("Cable Hip Adduction", MuscleGroup.GLUTES, List.of(MuscleGroup.LEGS),
+                create("Cable Hip Adduction", "cable-hip-adduction", MuscleGroup.GLUTES, List.of(MuscleGroup.LEGS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -1416,7 +1416,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly and repeat on the other side
                         """),
 
-                create("Cable Hip Abduction", MuscleGroup.GLUTES, List.of(),
+                create("Cable Hip Abduction", "cable-hip-abduction", MuscleGroup.GLUTES, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -1429,7 +1429,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 CALVES — 6 exercises
-                create("Standing Calf Raise", MuscleGroup.CALVES, List.of(),
+                create("Standing Calf Raise", "standing-calf-raise", MuscleGroup.CALVES, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Calf Raise Machine"),
                         """
@@ -1441,7 +1441,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Pause at the top before lowering
                         """),
 
-                create("Seated Calf Raise", MuscleGroup.CALVES, List.of(),
+                create("Seated Calf Raise", "seated-calf-raise", MuscleGroup.CALVES, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Barbell", "Box"),
                         """
@@ -1453,7 +1453,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Pause at the top before lowering
                         """),
 
-                create("Leg Press Calf Raise", MuscleGroup.CALVES, List.of(),
+                create("Leg Press Calf Raise", "leg-press-calf-raise", MuscleGroup.CALVES, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Leg Press Machine"),
                         """
@@ -1465,7 +1465,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your knees still for the whole set
                         """),
 
-                create("Single-Leg Standing Calf Raise", MuscleGroup.CALVES, List.of(),
+                create("Single-Leg Standing Calf Raise", "single-leg-standing-calf-raise", MuscleGroup.CALVES, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Dumbbell"),
                         """
@@ -1477,7 +1477,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Complete your reps, then switch legs
                         """),
 
-                create("Donkey Calf Raise", MuscleGroup.CALVES, List.of(),
+                create("Donkey Calf Raise", "donkey-calf-raise", MuscleGroup.CALVES, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -1488,7 +1488,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Pause at the top, then lower slowly
                         """),
 
-                create("Smith Machine Calf Raise", MuscleGroup.CALVES, List.of(),
+                create("Smith Machine Calf Raise", "smith-machine-calf-raise", MuscleGroup.CALVES, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Smith Machine"),
                         """
@@ -1501,7 +1501,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 CORE — 16 exercises
-                create("Crunch", MuscleGroup.CORE, List.of(),
+                create("Crunch", "crunch", MuscleGroup.CORE, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Yoga Mat"),
                         """
@@ -1513,7 +1513,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly without pulling your neck
                         """),
 
-                create("Reverse Crunch", MuscleGroup.CORE, List.of(),
+                create("Reverse Crunch", "reverse-crunch", MuscleGroup.CORE, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Yoga Mat"),
                         """
@@ -1525,7 +1525,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your abs engaged throughout
                         """),
 
-                create("Leg Raise", MuscleGroup.CORE, List.of(MuscleGroup.LEGS),
+                create("Leg Raise", "leg-raise", MuscleGroup.CORE, List.of(MuscleGroup.LEGS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Yoga Mat"),
                         """
@@ -1537,7 +1537,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Stop before your back lifts
                         """),
 
-                create("Hanging Knee Raise", MuscleGroup.CORE, List.of(MuscleGroup.LEGS),
+                create("Hanging Knee Raise", "hanging-knee-raise", MuscleGroup.CORE, List.of(MuscleGroup.LEGS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Pull-up Bar"),
                         """
@@ -1549,7 +1549,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your shoulders active
                         """),
 
-                create("Hanging Leg Raise", MuscleGroup.CORE, List.of(MuscleGroup.LEGS),
+                create("Hanging Leg Raise", "hanging-leg-raise", MuscleGroup.CORE, List.of(MuscleGroup.LEGS),
                         DifficultyLevel.ADVANCED, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Pull-up Bar"),
                         """
@@ -1561,7 +1561,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your shoulders active
                         """),
 
-                create("Russian Twist", MuscleGroup.CORE, List.of(),
+                create("Russian Twist", "russian-twist", MuscleGroup.CORE, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Yoga Mat", "Medicine Ball"),
                         """
@@ -1573,7 +1573,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Rotate to the other side and repeat
                         """),
 
-                create("Cable Woodchop", MuscleGroup.CORE, List.of(MuscleGroup.SHOULDERS),
+                create("Cable Woodchop", "cable-woodchop", MuscleGroup.CORE, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -1585,7 +1585,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly and switch sides
                         """),
 
-                create("Cable Reverse Woodchop", MuscleGroup.CORE, List.of(MuscleGroup.SHOULDERS),
+                create("Cable Reverse Woodchop", "cable-reverse-woodchop", MuscleGroup.CORE, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -1597,7 +1597,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly and switch sides
                         """),
 
-                create("Ab Wheel Rollout", MuscleGroup.CORE, List.of(MuscleGroup.SHOULDERS, MuscleGroup.BACK),
+                create("Ab Wheel Rollout", "ab-wheel-rollout", MuscleGroup.CORE, List.of(MuscleGroup.SHOULDERS, MuscleGroup.BACK),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Ab Wheel"),
                         """
@@ -1609,7 +1609,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your hips moving with your torso
                         """),
 
-                create("Pallof Press", MuscleGroup.CORE, List.of(),
+                create("Pallof Press", "pallof-press", MuscleGroup.CORE, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Cable Machine"),
                         """
@@ -1621,7 +1621,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly and switch sides
                         """),
 
-                create("Bicycle Crunch", MuscleGroup.CORE, List.of(),
+                create("Bicycle Crunch", "bicycle-crunch", MuscleGroup.CORE, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Yoga Mat"),
                         """
@@ -1633,7 +1633,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your lower back on the mat
                         """),
 
-                create("Medicine Ball Slam", MuscleGroup.CORE, List.of(MuscleGroup.SHOULDERS, MuscleGroup.LEGS),
+                create("Medicine Ball Slam", "medicine-ball-slam", MuscleGroup.CORE, List.of(MuscleGroup.SHOULDERS, MuscleGroup.LEGS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Slam Ball"),
                         """
@@ -1645,7 +1645,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your core braced throughout
                         """),
 
-                create("V-Up", MuscleGroup.CORE, List.of(MuscleGroup.LEGS),
+                create("V-Up", "v-up", MuscleGroup.CORE, List.of(MuscleGroup.LEGS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Yoga Mat"),
                         """
@@ -1657,7 +1657,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your lower back on the mat
                         """),
 
-                create("Dragon Flag", MuscleGroup.CORE, List.of(MuscleGroup.BACK),
+                create("Dragon Flag", "dragon-flag", MuscleGroup.CORE, List.of(MuscleGroup.BACK),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Bench"),
                         """
@@ -1669,7 +1669,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Press back up with your abs
                         """),
 
-                create("Farmer's Walk", MuscleGroup.CORE, List.of(MuscleGroup.SHOULDERS),
+                create("Farmer's Walk", "farmers-walk", MuscleGroup.CORE, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Dumbbell"),
                         """
@@ -1681,7 +1681,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Do not let the weights swing
                         """),
 
-                create("L-Sit", MuscleGroup.CORE, List.of(MuscleGroup.LEGS, MuscleGroup.SHOULDERS),
+                create("L-Sit", "l-sit", MuscleGroup.CORE, List.of(MuscleGroup.LEGS, MuscleGroup.SHOULDERS),
                         DifficultyLevel.ADVANCED, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Parallette Bars"),
                         """
@@ -1694,7 +1694,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 FULL BODY — 16 exercises
-                create("Deadlift", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.LEGS, MuscleGroup.GLUTES),
+                create("Deadlift", "deadlift", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.LEGS, MuscleGroup.GLUTES),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell"),
                         """
@@ -1706,7 +1706,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Hinge back to lower the bar
                         """),
 
-                create("Sumo Deadlift", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.GLUTES),
+                create("Sumo Deadlift", "sumo-deadlift", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.GLUTES),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell"),
                         """
@@ -1718,7 +1718,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Hinge back to lower the bar
                         """),
 
-                create("Power Clean", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.BACK, MuscleGroup.SHOULDERS),
+                create("Power Clean", "power-clean", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.BACK, MuscleGroup.SHOULDERS),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell"),
                         """
@@ -1730,7 +1730,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Stand up and lower the bar
                         """),
 
-                create("Clean and Press", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
+                create("Clean and Press", "clean-and-press", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell"),
                         """
@@ -1742,7 +1742,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower the bar back to the floor
                         """),
 
-                create("Snatch", MuscleGroup.FULL_BODY, List.of(MuscleGroup.SHOULDERS, MuscleGroup.BACK, MuscleGroup.LEGS),
+                create("Snatch", "snatch", MuscleGroup.FULL_BODY, List.of(MuscleGroup.SHOULDERS, MuscleGroup.BACK, MuscleGroup.LEGS),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell"),
                         """
@@ -1754,7 +1754,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Stand up and lower the bar
                         """),
 
-                create("Burpee", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CHEST, MuscleGroup.LEGS, MuscleGroup.CORE),
+                create("Burpee", "burpee", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CHEST, MuscleGroup.LEGS, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -1766,7 +1766,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Stand and jump up, reaching overhead
                         """),
 
-                create("Turkish Get-Up", MuscleGroup.FULL_BODY, List.of(MuscleGroup.SHOULDERS, MuscleGroup.CORE, MuscleGroup.LEGS),
+                create("Turkish Get-Up", "turkish-get-up", MuscleGroup.FULL_BODY, List.of(MuscleGroup.SHOULDERS, MuscleGroup.CORE, MuscleGroup.LEGS),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Kettlebell"),
                         """
@@ -1778,7 +1778,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Reverse the steps to lie back down
                         """),
 
-                create("Thrusters", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
+                create("Thrusters", "thrusters", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Barbell"),
                         """
@@ -1790,7 +1790,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Repeat in one smooth motion
                         """),
 
-                create("Wall Ball", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.SHOULDERS),
+                create("Wall Ball", "wall-ball", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Medicine Ball"),
                         """
@@ -1802,7 +1802,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep a steady rhythm
                         """),
 
-                create("Sled Push", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CORE, MuscleGroup.SHOULDERS),
+                create("Sled Push", "sled-push", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CORE, MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Sled"),
                         """
@@ -1814,7 +1814,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your hips low
                         """),
 
-                create("Sled Pull", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.LEGS),
+                create("Sled Pull", "sled-pull", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.LEGS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Sled"),
                         """
@@ -1826,7 +1826,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Take steady steps
                         """),
 
-                create("Sandbag Carry", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CORE, MuscleGroup.SHOULDERS, MuscleGroup.LEGS),
+                create("Sandbag Carry", "sandbag-carry", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CORE, MuscleGroup.SHOULDERS, MuscleGroup.LEGS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Sandbag"),
                         """
@@ -1838,7 +1838,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Set it down with a flat back
                         """),
 
-                create("Tire Flip", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.BACK, MuscleGroup.SHOULDERS),
+                create("Tire Flip", "tire-flip", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.BACK, MuscleGroup.SHOULDERS),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Tire"),
                         """
@@ -1850,7 +1850,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Reset and repeat
                         """),
 
-                create("Battle Ropes", MuscleGroup.FULL_BODY, List.of(MuscleGroup.SHOULDERS, MuscleGroup.CORE, MuscleGroup.BICEPS, MuscleGroup.TRICEPS),
+                create("Battle Ropes", "battle-ropes", MuscleGroup.FULL_BODY, List.of(MuscleGroup.SHOULDERS, MuscleGroup.CORE, MuscleGroup.BICEPS, MuscleGroup.TRICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Battle Ropes"),
                         """
@@ -1862,7 +1862,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Stay low for the whole set
                         """),
 
-                create("Box Jump", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CALVES),
+                create("Box Jump", "box-jump", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CALVES),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Box"),
                         """
@@ -1874,7 +1874,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Step down and reset
                         """),
 
-                create("Broad Jump", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CALVES, MuscleGroup.GLUTES),
+                create("Broad Jump", "broad-jump", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CALVES, MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of(),
                         """
@@ -1887,7 +1887,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 WARMUP — 35 exercises
-                create("Jumping Jacks", MuscleGroup.FULL_BODY, List.of(),
+                create("Jumping Jacks", "jumping-jacks", MuscleGroup.FULL_BODY, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -1899,7 +1899,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep a steady rhythm
                         """),
 
-                create("Arm Circles", MuscleGroup.SHOULDERS, List.of(),
+                create("Arm Circles", "arm-circles", MuscleGroup.SHOULDERS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -1910,7 +1910,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Reverse direction halfway through
                         """, MeasurementType.DURATION),
 
-                create("High Knees", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CORE),
+                create("High Knees", "high-knees", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -1922,7 +1922,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Pump your arms with each step
                         """),
 
-                create("Butt Kicks", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.CALVES),
+                create("Butt Kicks", "butt-kicks", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.CALVES),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -1934,7 +1934,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Alternate legs at a steady pace
                         """),
 
-                create("Mountain Climbers", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CORE, MuscleGroup.LEGS),
+                create("Mountain Climbers", "mountain-climbers", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CORE, MuscleGroup.LEGS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -1946,7 +1946,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Stay light on your toes
                         """),
 
-                create("Jump Rope", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CALVES),
+                create("Jump Rope", "jump-rope", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CALVES),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of("Jump Rope"),
                         """
@@ -1958,7 +1958,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Hold a steady rhythm
                         """),
 
-                create("Star Jumps", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS),
+                create("Star Jumps", "star-jumps", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -1970,7 +1970,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep a steady rhythm
                         """),
 
-                create("Skater Hops", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CALVES),
+                create("Skater Hops", "skater-hops", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CALVES),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -1982,7 +1982,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep the movement rhythmic
                         """),
 
-                create("Lateral Shuffles", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
+                create("Lateral Shuffles", "lateral-shuffles", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -1994,7 +1994,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Shuffle back to the start
                         """),
 
-                create("Inchworms", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CORE),
+                create("Inchworms", "inchworms", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2006,7 +2006,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Stand up and repeat
                         """),
 
-                create("Leg Swings (Forward)", MuscleGroup.LEGS, List.of(MuscleGroup.HAMSTRINGS),
+                create("Leg Swings (Forward)", "leg-swings-forward", MuscleGroup.LEGS, List.of(MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2018,7 +2018,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Switch legs after your reps
                         """),
 
-                create("Leg Swings (Lateral)", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
+                create("Leg Swings (Lateral)", "leg-swings-lateral", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2030,7 +2030,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Switch legs after your reps
                         """),
 
-                create("Hip Circles", MuscleGroup.LEGS, List.of(MuscleGroup.CORE),
+                create("Hip Circles", "hip-circles", MuscleGroup.LEGS, List.of(MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2041,7 +2041,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Complete your reps, then reverse direction
                         """),
 
-                create("Torso Twists", MuscleGroup.CORE, List.of(MuscleGroup.BACK),
+                create("Torso Twists", "torso-twists", MuscleGroup.CORE, List.of(MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2053,7 +2053,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Increase the range gradually
                         """),
 
-                create("Cat-Cow Stretch", MuscleGroup.BACK, List.of(MuscleGroup.CORE),
+                create("Cat-Cow Stretch", "cat-cow-stretch", MuscleGroup.BACK, List.of(MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of("Yoga Mat"),
                         """
@@ -2063,7 +2063,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Move slowly with your breath for the whole hold
                         """, MeasurementType.DURATION),
 
-                create("World's Greatest Stretch", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.LEGS),
+                create("World's Greatest Stretch", "worlds-greatest-stretch", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.LEGS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of("Yoga Mat"),
                         """
@@ -2075,7 +2075,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Move slowly with your breath
                         """, MeasurementType.DURATION),
 
-                create("Thoracic Spine Rotation", MuscleGroup.BACK, List.of(MuscleGroup.SHOULDERS),
+                create("Thoracic Spine Rotation", "thoracic-spine-rotation", MuscleGroup.BACK, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of("Yoga Mat"),
                         """
@@ -2086,7 +2086,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly and repeat on both sides
                         """, MeasurementType.DURATION),
 
-                create("Neck Rolls", MuscleGroup.FULL_BODY, List.of(),
+                create("Neck Rolls", "neck-rolls", MuscleGroup.FULL_BODY, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2098,7 +2098,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Reverse direction halfway
                         """, MeasurementType.DURATION),
 
-                create("Ankle Rolls", MuscleGroup.FULL_BODY, List.of(),
+                create("Ankle Rolls", "ankle-rolls", MuscleGroup.FULL_BODY, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2110,7 +2110,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Switch feet when done
                         """, MeasurementType.DURATION),
 
-                create("Wrist Circles", MuscleGroup.FULL_BODY, List.of(),
+                create("Wrist Circles", "wrist-circles", MuscleGroup.FULL_BODY, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2122,7 +2122,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your forearms still
                         """, MeasurementType.DURATION),
 
-                create("Glute Bridges", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS, MuscleGroup.CORE),
+                create("Glute Bridges", "glute-bridges", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of("Yoga Mat"),
                         """
@@ -2134,7 +2134,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your ribs down throughout
                         """),
 
-                create("Scapular Push-Ups", MuscleGroup.CHEST, List.of(MuscleGroup.BACK),
+                create("Scapular Push-Ups", "scapular-push-ups", MuscleGroup.CHEST, List.of(MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2146,7 +2146,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your hips still
                         """),
 
-                create("Band Pull-Aparts", MuscleGroup.BACK, List.of(MuscleGroup.SHOULDERS),
+                create("Band Pull-Aparts", "band-pull-aparts", MuscleGroup.BACK, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of("Resistance Band"),
                         """
@@ -2156,7 +2156,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly and keep tension on the band
                         """),
 
-                create("Dead Bugs", MuscleGroup.CORE, List.of(MuscleGroup.FULL_BODY),
+                create("Dead Bugs", "dead-bugs", MuscleGroup.CORE, List.of(MuscleGroup.FULL_BODY),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of("Yoga Mat"),
                         """
@@ -2168,7 +2168,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Move slowly and breathe
                         """, MeasurementType.DURATION),
 
-                create("Bird-Dog", MuscleGroup.CORE, List.of(MuscleGroup.BACK, MuscleGroup.GLUTES),
+                create("Bird-Dog", "bird-dog", MuscleGroup.CORE, List.of(MuscleGroup.BACK, MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of("Yoga Mat"),
                         """
@@ -2180,7 +2180,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return and switch sides
                         """, MeasurementType.DURATION),
 
-                create("Fire Hydrants", MuscleGroup.GLUTES, List.of(MuscleGroup.CORE),
+                create("Fire Hydrants", "fire-hydrants", MuscleGroup.GLUTES, List.of(MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2191,7 +2191,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly and repeat on both sides
                         """),
 
-                create("Bodyweight Squats", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Bodyweight Squats", "bodyweight-squats", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2203,7 +2203,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Stand up and squeeze your glutes
                         """),
 
-                create("Walking Lunges", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Walking Lunges", "walking-lunges", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2215,7 +2215,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your torso upright
                         """),
 
-                create("Plank", MuscleGroup.CORE, List.of(MuscleGroup.FULL_BODY),
+                create("Plank", "plank", MuscleGroup.CORE, List.of(MuscleGroup.FULL_BODY),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of("Yoga Mat"),
                         """
@@ -2227,7 +2227,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe steadily and hold
                         """, MeasurementType.DURATION),
 
-                create("Downward Dog to Upward Dog", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.SHOULDERS),
+                create("Downward Dog to Upward Dog", "downward-dog-to-upward-dog", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of("Yoga Mat"),
                         """
@@ -2239,7 +2239,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Flow between the two positions
                         """, MeasurementType.DURATION),
 
-                create("Bear Crawl", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CORE, MuscleGroup.LEGS, MuscleGroup.SHOULDERS),
+                create("Bear Crawl", "bear-crawl", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CORE, MuscleGroup.LEGS, MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2251,7 +2251,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Stay low throughout
                         """),
 
-                create("Hip Flexor March", MuscleGroup.LEGS, List.of(MuscleGroup.CORE),
+                create("Hip Flexor March", "hip-flexor-march", MuscleGroup.LEGS, List.of(MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2262,7 +2262,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your torso upright throughout
                         """),
 
-                create("Skipping", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CALVES, MuscleGroup.LEGS),
+                create("Skipping", "skipping", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CALVES, MuscleGroup.LEGS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of(),
                         """
@@ -2274,7 +2274,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep a steady rhythm
                         """),
 
-                create("PVC Passthrough", MuscleGroup.SHOULDERS, List.of(MuscleGroup.BACK, MuscleGroup.CHEST),
+                create("PVC Passthrough", "pvc-passthrough", MuscleGroup.SHOULDERS, List.of(MuscleGroup.BACK, MuscleGroup.CHEST),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of("PVC Pipe"),
                         """
@@ -2286,7 +2286,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your elbows straight throughout
                         """, MeasurementType.DURATION),
 
-                create("Shoulder Passthrough", MuscleGroup.SHOULDERS, List.of(MuscleGroup.BACK, MuscleGroup.CHEST),
+                create("Shoulder Passthrough", "shoulder-passthrough", MuscleGroup.SHOULDERS, List.of(MuscleGroup.BACK, MuscleGroup.CHEST),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of("Resistance Band"),
                         """
@@ -2299,7 +2299,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """, MeasurementType.DURATION),
 
                 // 🔥 STRETCHING — 35 exercises
-                create("Chest Stretch", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
+                create("Chest Stretch", "chest-stretch", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2310,7 +2310,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Doorway Chest Stretch", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
+                create("Doorway Chest Stretch", "doorway-chest-stretch", MuscleGroup.CHEST, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2321,7 +2321,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold without bouncing
                         """, MeasurementType.DURATION),
 
-                create("Hamstring Stretch", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.BACK),
+                create("Hamstring Stretch", "hamstring-stretch", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2333,7 +2333,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Cross-Body Shoulder Stretch", MuscleGroup.SHOULDERS, List.of(),
+                create("Cross-Body Shoulder Stretch", "cross-body-shoulder-stretch", MuscleGroup.SHOULDERS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2345,7 +2345,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Overhead Triceps Stretch", MuscleGroup.TRICEPS, List.of(MuscleGroup.SHOULDERS),
+                create("Overhead Triceps Stretch", "overhead-triceps-stretch", MuscleGroup.TRICEPS, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2357,7 +2357,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Neck Side Stretch", MuscleGroup.SHOULDERS, List.of(),
+                create("Neck Side Stretch", "neck-side-stretch", MuscleGroup.SHOULDERS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2368,7 +2368,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Upper Trap Stretch", MuscleGroup.SHOULDERS, List.of(MuscleGroup.BACK),
+                create("Upper Trap Stretch", "upper-trap-stretch", MuscleGroup.SHOULDERS, List.of(MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2380,7 +2380,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Sleeper Stretch", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
+                create("Sleeper Stretch", "sleeper-stretch", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2391,7 +2391,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Child's Pose", MuscleGroup.BACK, List.of(MuscleGroup.GLUTES, MuscleGroup.SHOULDERS),
+                create("Child's Pose", "childs-pose", MuscleGroup.BACK, List.of(MuscleGroup.GLUTES, MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2402,7 +2402,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Hold without forcing your hips down
                         """, MeasurementType.DURATION),
 
-                create("Seated Forward Fold", MuscleGroup.BACK, List.of(MuscleGroup.HAMSTRINGS),
+                create("Seated Forward Fold", "seated-forward-fold", MuscleGroup.BACK, List.of(MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2413,7 +2413,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold without bouncing
                         """, MeasurementType.DURATION),
 
-                create("Seated Spinal Twist", MuscleGroup.BACK, List.of(MuscleGroup.CORE, MuscleGroup.GLUTES),
+                create("Seated Spinal Twist", "seated-spinal-twist", MuscleGroup.BACK, List.of(MuscleGroup.CORE, MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2424,7 +2424,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Supine Spinal Twist", MuscleGroup.BACK, List.of(MuscleGroup.CORE, MuscleGroup.GLUTES),
+                create("Supine Spinal Twist", "supine-spinal-twist", MuscleGroup.BACK, List.of(MuscleGroup.CORE, MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2435,7 +2435,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Cobra Stretch", MuscleGroup.BACK, List.of(MuscleGroup.CORE),
+                create("Cobra Stretch", "cobra-stretch", MuscleGroup.BACK, List.of(MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2446,7 +2446,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe steadily and hold
                         """, MeasurementType.DURATION),
 
-                create("Lat Stretch (Overhead Reach)", MuscleGroup.BACK, List.of(MuscleGroup.SHOULDERS),
+                create("Lat Stretch (Overhead Reach)", "lat-stretch-overhead-reach", MuscleGroup.BACK, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2457,7 +2457,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Standing Side Bend", MuscleGroup.BACK, List.of(MuscleGroup.CORE),
+                create("Standing Side Bend", "standing-side-bend", MuscleGroup.BACK, List.of(MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2468,7 +2468,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Figure 4 Stretch (Seated)", MuscleGroup.GLUTES, List.of(MuscleGroup.BACK),
+                create("Figure 4 Stretch (Seated)", "figure-4-stretch-seated", MuscleGroup.GLUTES, List.of(MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2479,7 +2479,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Figure 4 Stretch (Supine)", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS),
+                create("Figure 4 Stretch (Supine)", "figure-4-stretch-supine", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2490,7 +2490,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Pigeon Pose", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS),
+                create("Pigeon Pose", "pigeon-pose", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2502,7 +2502,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Happy Baby", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS, MuscleGroup.BACK),
+                create("Happy Baby", "happy-baby", MuscleGroup.GLUTES, List.of(MuscleGroup.HAMSTRINGS, MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2513,7 +2513,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold without forcing
                         """, MeasurementType.DURATION),
 
-                create("Butterfly Stretch", MuscleGroup.GLUTES, List.of(MuscleGroup.LEGS),
+                create("Butterfly Stretch", "butterfly-stretch", MuscleGroup.GLUTES, List.of(MuscleGroup.LEGS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2524,7 +2524,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold without pressing hard
                         """, MeasurementType.DURATION),
 
-                create("90/90 Stretch", MuscleGroup.GLUTES, List.of(MuscleGroup.LEGS),
+                create("90/90 Stretch", "90-90-stretch", MuscleGroup.GLUTES, List.of(MuscleGroup.LEGS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2535,7 +2535,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Kneeling Hip Flexor Stretch", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Kneeling Hip Flexor Stretch", "kneeling-hip-flexor-stretch", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2547,7 +2547,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Standing Quad Stretch", MuscleGroup.LEGS, List.of(),
+                create("Standing Quad Stretch", "standing-quad-stretch", MuscleGroup.LEGS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2558,7 +2558,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Lying Quad Stretch", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
+                create("Lying Quad Stretch", "lying-quad-stretch", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2569,7 +2569,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Half-Kneeling Adductor Stretch", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
+                create("Half-Kneeling Adductor Stretch", "half-kneeling-adductor-stretch", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2580,7 +2580,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Standing Forward Fold", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.BACK),
+                create("Standing Forward Fold", "standing-forward-fold", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2591,7 +2591,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold without bouncing
                         """, MeasurementType.DURATION),
 
-                create("Seated Hamstring Stretch", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.BACK),
+                create("Seated Hamstring Stretch", "seated-hamstring-stretch", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat", "Stretching Strap"),
                         """
@@ -2602,7 +2602,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Lying Hamstring Stretch (Strap)", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.CALVES),
+                create("Lying Hamstring Stretch (Strap)", "lying-hamstring-stretch-strap", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.CALVES),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Stretching Strap"),
                         """
@@ -2614,7 +2614,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Wide-Legged Forward Fold", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.BACK),
+                create("Wide-Legged Forward Fold", "wide-legged-forward-fold", MuscleGroup.HAMSTRINGS, List.of(MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2626,7 +2626,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold
                         """, MeasurementType.DURATION),
 
-                create("Standing Calf Stretch", MuscleGroup.CALVES, List.of(),
+                create("Standing Calf Stretch", "standing-calf-stretch", MuscleGroup.CALVES, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2637,7 +2637,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch legs
                         """, MeasurementType.DURATION),
 
-                create("Heel Drop (Step)", MuscleGroup.CALVES, List.of(),
+                create("Heel Drop (Step)", "heel-drop-step", MuscleGroup.CALVES, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Box"),
                         """
@@ -2648,7 +2648,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then step down slowly
                         """, MeasurementType.DURATION),
 
-                create("Abdominal Stretch (Supine)", MuscleGroup.CORE, List.of(MuscleGroup.BACK),
+                create("Abdominal Stretch (Supine)", "abdominal-stretch-supine", MuscleGroup.CORE, List.of(MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2660,7 +2660,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly when done
                         """, MeasurementType.DURATION),
 
-                create("Side-Lying Oblique Stretch", MuscleGroup.CORE, List.of(MuscleGroup.BACK),
+                create("Side-Lying Oblique Stretch", "side-lying-oblique-stretch", MuscleGroup.CORE, List.of(MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Yoga Mat"),
                         """
@@ -2671,7 +2671,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Wrist Flexor Stretch", MuscleGroup.FULL_BODY, List.of(),
+                create("Wrist Flexor Stretch", "wrist-flexor-stretch", MuscleGroup.FULL_BODY, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2682,7 +2682,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Wrist Extensor Stretch", MuscleGroup.FULL_BODY, List.of(),
+                create("Wrist Extensor Stretch", "wrist-extensor-stretch", MuscleGroup.FULL_BODY, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2693,7 +2693,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Breathe and hold, then switch sides
                         """, MeasurementType.DURATION),
 
-                create("Garland Pose (Malasana)", MuscleGroup.LEGS, List.of(MuscleGroup.BACK, MuscleGroup.GLUTES),
+                create("Garland Pose (Malasana)", "garland-pose-malasana", MuscleGroup.LEGS, List.of(MuscleGroup.BACK, MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of(),
                         """
@@ -2706,7 +2706,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """, MeasurementType.DURATION),
 
                 // 🔥 CARDIO — 12 exercises
-                create("Treadmill Walk", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS),
+                create("Treadmill Walk", "treadmill-walk", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS),
                         DifficultyLevel.BEGINNER, ExerciseType.CARDIO, ExerciseCategory.WARMUP,
                         List.of("Treadmill"),
                         """
@@ -2718,7 +2718,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Hold a pace you can sustain
                         """, MeasurementType.DURATION),
 
-                create("Treadmill Run", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CALVES),
+                create("Treadmill Run", "treadmill-run", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CALVES),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.CARDIO, ExerciseCategory.WARMUP,
                         List.of("Treadmill"),
                         """
@@ -2730,7 +2730,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Cool down with a walk
                         """, MeasurementType.DURATION),
 
-                create("Incline Treadmill Walk", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.HAMSTRINGS),
+                create("Incline Treadmill Walk", "incline-treadmill-walk", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.BEGINNER, ExerciseType.CARDIO, ExerciseCategory.WARMUP,
                         List.of("Treadmill"),
                         """
@@ -2742,7 +2742,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Stay at a pace you can hold
                         """, MeasurementType.DURATION),
 
-                create("Stationary Bike", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
+                create("Stationary Bike", "stationary-bike", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.CARDIO, ExerciseCategory.WARMUP,
                         List.of("Stationary Bike"),
                         """
@@ -2754,7 +2754,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your breathing even
                         """, MeasurementType.DURATION),
 
-                create("Spin Bike HIIT", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Spin Bike HIIT", "spin-bike-hiit", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.CARDIO, ExerciseCategory.WARMUP,
                         List.of("Spin Bike"),
                         """
@@ -2766,7 +2766,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your breathing controlled
                         """, MeasurementType.DURATION),
 
-                create("Recumbent Bike", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
+                create("Recumbent Bike", "recumbent-bike", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.CARDIO, ExerciseCategory.WARMUP,
                         List.of("Recumbent Bike"),
                         """
@@ -2778,7 +2778,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your breathing steady
                         """, MeasurementType.DURATION),
 
-                create("Elliptical Training", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.SHOULDERS),
+                create("Elliptical Training", "elliptical-training", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.CARDIO, ExerciseCategory.WARMUP,
                         List.of("Elliptical Trainer"),
                         """
@@ -2790,7 +2790,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your breathing even
                         """, MeasurementType.DURATION),
 
-                create("Rowing Machine", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.LEGS, MuscleGroup.BICEPS, MuscleGroup.TRICEPS),
+                create("Rowing Machine", "rowing-machine", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.LEGS, MuscleGroup.BICEPS, MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.CARDIO, ExerciseCategory.WARMUP,
                         List.of("Rowing Machine"),
                         """
@@ -2802,7 +2802,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Hold a steady rhythm
                         """, MeasurementType.DURATION),
 
-                create("Rowing Sprint Intervals", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.BACK, MuscleGroup.BICEPS, MuscleGroup.TRICEPS),
+                create("Rowing Sprint Intervals", "rowing-sprint-intervals", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.BACK, MuscleGroup.BICEPS, MuscleGroup.TRICEPS),
                         DifficultyLevel.ADVANCED, ExerciseType.CARDIO, ExerciseCategory.WARMUP,
                         List.of("Rowing Machine"),
                         """
@@ -2814,7 +2814,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Repeat for your rounds
                         """, MeasurementType.DURATION),
 
-                create("Stair Climber", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CALVES),
+                create("Stair Climber", "stair-climber", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CALVES),
                         DifficultyLevel.BEGINNER, ExerciseType.CARDIO, ExerciseCategory.WARMUP,
                         List.of("Stair Climber"),
                         """
@@ -2826,7 +2826,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your breathing steady
                         """, MeasurementType.DURATION),
 
-                create("Assault Bike Sprint", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.SHOULDERS, MuscleGroup.CORE),
+                create("Assault Bike Sprint", "assault-bike-sprint", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.SHOULDERS, MuscleGroup.CORE),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.CARDIO, ExerciseCategory.WARMUP,
                         List.of("Assault Bike"),
                         """
@@ -2838,7 +2838,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Repeat for your rounds
                         """, MeasurementType.DURATION),
 
-                create("SkiErg", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
+                create("SkiErg", "skierg", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.SHOULDERS, MuscleGroup.TRICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.CARDIO, ExerciseCategory.WARMUP,
                         List.of("SkiErg"),
                         """
@@ -2851,7 +2851,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """, MeasurementType.DURATION),
 
                 // 🔥 FREE WEIGHTS (NEW) — 2 exercises
-                create("Trap Bar Deadlift", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.BACK, MuscleGroup.GLUTES),
+                create("Trap Bar Deadlift", "trap-bar-deadlift", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.BACK, MuscleGroup.GLUTES),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Trap Bar"),
                         """
@@ -2863,7 +2863,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower with control to the floor
                         """),
 
-                create("Trap Bar Shrug", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK),
+                create("Trap Bar Shrug", "trap-bar-shrug", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Trap Bar"),
                         """
@@ -2876,7 +2876,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 RACKS & MACHINES (NEW) — 4 exercises
-                create("Pin Squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Pin Squat", "pin-squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Power Rack"),
                         """
@@ -2888,7 +2888,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your chest up the whole rep
                         """),
 
-                create("Spoto Press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS),
+                create("Spoto Press", "spoto-press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Power Rack", "Bench"),
                         """
@@ -2900,7 +2900,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Press back up to straight arms
                         """),
 
-                create("Straight-Arm Pulldown (Machine)", MuscleGroup.BACK, List.of(MuscleGroup.TRICEPS),
+                create("Straight-Arm Pulldown (Machine)", "straight-arm-pulldown-machine", MuscleGroup.BACK, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.MAIN,
                         List.of("Lat Pulldown Machine"),
                         """
@@ -2912,7 +2912,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Return slowly without shrugging
                         """),
 
-                create("Depth Jump", MuscleGroup.LEGS, List.of(MuscleGroup.CALVES, MuscleGroup.GLUTES),
+                create("Depth Jump", "depth-jump", MuscleGroup.LEGS, List.of(MuscleGroup.CALVES, MuscleGroup.GLUTES),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Plyometric Box"),
                         """
@@ -2925,7 +2925,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 BANDS (NEW) — 4 exercises
-                create("Banded Overhead Press", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
+                create("Banded Overhead Press", "banded-overhead-press", MuscleGroup.SHOULDERS, List.of(MuscleGroup.TRICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of("Resistance Tube"),
                         """
@@ -2937,7 +2937,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to your shoulders
                         """),
 
-                create("Mini Band Lateral Walk", MuscleGroup.GLUTES, List.of(MuscleGroup.LEGS),
+                create("Mini Band Lateral Walk", "mini-band-lateral-walk", MuscleGroup.GLUTES, List.of(MuscleGroup.LEGS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of("Mini Band"),
                         """
@@ -2949,7 +2949,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lead with the same leg each direction
                         """),
 
-                create("Clamshell", MuscleGroup.GLUTES, List.of(),
+                create("Clamshell", "clamshell", MuscleGroup.GLUTES, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.WARMUP,
                         List.of("Mini Band"),
                         """
@@ -2961,7 +2961,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly and repeat on both sides
                         """),
 
-                create("Banded Squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
+                create("Banded Squat", "banded-squat", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of("Loop Band"),
                         """
@@ -2974,7 +2974,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 GYMNASTIC RINGS — 3 exercises
-                create("Ring Push Up", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS, MuscleGroup.CORE),
+                create("Ring Push Up", "ring-push-up", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.SHOULDERS, MuscleGroup.CORE),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Gymnastic Rings"),
                         """
@@ -2986,7 +2986,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Move slowly to control the rings
                         """),
 
-                create("Ring Row", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
+                create("Ring Row", "ring-row", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Gymnastic Rings"),
                         """
@@ -2998,7 +2998,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to straight arms
                         """),
 
-                create("Ring Dip", MuscleGroup.TRICEPS, List.of(MuscleGroup.CHEST, MuscleGroup.SHOULDERS),
+                create("Ring Dip", "ring-dip", MuscleGroup.TRICEPS, List.of(MuscleGroup.CHEST, MuscleGroup.SHOULDERS),
                         DifficultyLevel.ADVANCED, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Gymnastic Rings"),
                         """
@@ -3011,7 +3011,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 TRX — 3 exercises
-                create("TRX Row", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
+                create("TRX Row", "trx-row", MuscleGroup.BACK, List.of(MuscleGroup.BICEPS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("TRX Suspension Trainer"),
                         """
@@ -3023,7 +3023,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Lower slowly to straight arms
                         """),
 
-                create("TRX Chest Press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.CORE),
+                create("TRX Chest Press", "trx-chest-press", MuscleGroup.CHEST, List.of(MuscleGroup.TRICEPS, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("TRX Suspension Trainer"),
                         """
@@ -3035,7 +3035,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your core braced throughout
                         """),
 
-                create("TRX Pike", MuscleGroup.CORE, List.of(MuscleGroup.SHOULDERS),
+                create("TRX Pike", "trx-pike", MuscleGroup.CORE, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("TRX Suspension Trainer"),
                         """
@@ -3048,7 +3048,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 FUNCTIONAL (NEW) — 4 exercises
-                create("Farmer's Walk (Heavy)", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CORE, MuscleGroup.LEGS, MuscleGroup.SHOULDERS),
+                create("Farmer's Walk (Heavy)", "farmers-walk-heavy", MuscleGroup.FULL_BODY, List.of(MuscleGroup.CORE, MuscleGroup.LEGS, MuscleGroup.SHOULDERS),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Farmer's Walk Handles"),
                         """
@@ -3060,7 +3060,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Set the weight down with a flat back
                         """),
 
-                create("Agility Ladder Drill", MuscleGroup.LEGS, List.of(MuscleGroup.CALVES, MuscleGroup.CORE),
+                create("Agility Ladder Drill", "agility-ladder-drill", MuscleGroup.LEGS, List.of(MuscleGroup.CALVES, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of("Agility Ladder"),
                         """
@@ -3072,7 +3072,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Move through the ladder, then walk back
                         """),
 
-                create("Cone Shuffle Drill", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CORE),
+                create("Cone Shuffle Drill", "cone-shuffle-drill", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CORE),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of("Cone"),
                         """
@@ -3084,7 +3084,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Keep your head up throughout
                         """),
 
-                create("Elevated Step-Up", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.HAMSTRINGS),
+                create("Elevated Step-Up", "elevated-step-up", MuscleGroup.LEGS, List.of(MuscleGroup.GLUTES, MuscleGroup.HAMSTRINGS),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Platforms"),
                         """
@@ -3097,7 +3097,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """),
 
                 // 🔥 MOBILITY & RECOVERY (NEW) — 5 exercises
-                create("Foam Rolling (Upper Back)", MuscleGroup.BACK, List.of(MuscleGroup.SHOULDERS),
+                create("Foam Rolling (Upper Back)", "foam-rolling-upper-back", MuscleGroup.BACK, List.of(MuscleGroup.SHOULDERS),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Foam Roller"),
                         """
@@ -3108,7 +3108,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Pause and breathe on the tight spots
                         """, MeasurementType.DURATION),
 
-                create("Foam Rolling (Quads)", MuscleGroup.LEGS, List.of(),
+                create("Foam Rolling (Quads)", "foam-rolling-quads", MuscleGroup.LEGS, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Foam Roller"),
                         """
@@ -3120,7 +3120,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Switch legs when done
                         """, MeasurementType.DURATION),
 
-                create("Foam Rolling (IT Band)", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.GLUTES),
+                create("Foam Rolling (IT Band)", "foam-rolling-it-band", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.GLUTES),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Foam Roller"),
                         """
@@ -3132,7 +3132,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Switch sides when done
                         """, MeasurementType.DURATION),
 
-                create("Percussive Massage", MuscleGroup.FULL_BODY, List.of(),
+                create("Percussive Massage", "percussive-massage", MuscleGroup.FULL_BODY, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Massage Gun"),
                         """
@@ -3144,7 +3144,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Avoid sore or injured areas
                         """, MeasurementType.DURATION),
 
-                create("Lacrosse Ball Release", MuscleGroup.FULL_BODY, List.of(),
+                create("Lacrosse Ball Release", "lacrosse-ball-release", MuscleGroup.FULL_BODY, List.of(),
                         DifficultyLevel.BEGINNER, ExerciseType.ISOLATION, ExerciseCategory.STRETCHING,
                         List.of("Lacrosse Ball"),
                         """
@@ -3157,7 +3157,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         """, MeasurementType.DURATION),
 
                 // 🔥 SWIMMING POOL — 2 exercises
-                create("Freestyle Swimming", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.SHOULDERS, MuscleGroup.CORE),
+                create("Freestyle Swimming", "freestyle-swimming", MuscleGroup.FULL_BODY, List.of(MuscleGroup.BACK, MuscleGroup.SHOULDERS, MuscleGroup.CORE),
                         DifficultyLevel.INTERMEDIATE, ExerciseType.COMPOUND, ExerciseCategory.MAIN,
                         List.of("Swimming Pool"),
                         """
@@ -3169,7 +3169,7 @@ public class ExerciseSeeder implements CommandLineRunner {
                         Hold a pace you can sustain
                         """),
 
-                create("Pool Running", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CORE),
+                create("Pool Running", "pool-running", MuscleGroup.FULL_BODY, List.of(MuscleGroup.LEGS, MuscleGroup.CORE),
                         DifficultyLevel.BEGINNER, ExerciseType.COMPOUND, ExerciseCategory.WARMUP,
                         List.of("Swimming Pool"),
                         """
@@ -3190,16 +3190,17 @@ public class ExerciseSeeder implements CommandLineRunner {
             exercise.setEquipments(eqList);
         });
 
-        Map<String, Exercise> existingByName = exerciseRepository.findAll().stream()
-                .collect(Collectors.toMap(Exercise::getName, e -> e));
+        Map<String, Exercise> existingBySlug = exerciseRepository.findAll().stream()
+                .collect(Collectors.toMap(Exercise::getSlug, e -> e));
 
         List<Exercise> toSave = new ArrayList<>();
 
         for (Exercise exercise : exercises) {
-            Exercise existing = existingByName.get(exercise.getName());
+            Exercise existing = existingBySlug.get(exercise.getSlug());
             if (existing == null) {
                 toSave.add(exercise);
             } else {
+                existing.setName(exercise.getName());
                 existing.setPrimaryMuscle(exercise.getPrimaryMuscle());
                 existing.setSecondaryMuscles(exercise.getSecondaryMuscles());
                 existing.setDifficultyLevel(exercise.getDifficultyLevel());
@@ -3224,6 +3225,7 @@ public class ExerciseSeeder implements CommandLineRunner {
     }
 
     private Exercise create(String name,
+                            String slug,
                             MuscleGroup primary,
                             List<MuscleGroup> secondary,
                             DifficultyLevel difficulty,
@@ -3231,11 +3233,12 @@ public class ExerciseSeeder implements CommandLineRunner {
                             ExerciseCategory category,
                             List<String> equipmentNames,
                             String instructions) {
-        return create(name, primary, secondary, difficulty, type, category,
+        return create(name, slug, primary, secondary, difficulty, type, category,
                 equipmentNames, instructions, MeasurementType.REPS);
     }
 
     private Exercise create(String name,
+                            String slug,
                             MuscleGroup primary,
                             List<MuscleGroup> secondary,
                             DifficultyLevel difficulty,
@@ -3247,6 +3250,7 @@ public class ExerciseSeeder implements CommandLineRunner {
 
         Exercise e = new Exercise();
         e.setName(name);
+        e.setSlug(slug);
         e.setPrimaryMuscle(primary);
         e.setSecondaryMuscles(secondary);
         e.setDifficultyLevel(difficulty);

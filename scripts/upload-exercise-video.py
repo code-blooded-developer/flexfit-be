@@ -3,11 +3,11 @@
 
 Each exercise's video lives at:
 
-    exercise-media/exercises/<exerciseId>/video-v1.mp4
+    exercise-media/exercises/<slug>/video-v1.mp4
 
 and the row's ``video_key`` is set to the object name (``video-v1.mp4``) once
-the upload has been verified. The exercise id is the library id, not the
-per-workout row id.
+the upload has been verified. Using the stable ``slug`` instead of the row id
+keeps storage paths identical across local, staging, and production databases.
 
 Exercises are processed in the order they appear in ExerciseSeeder.java, so
 the "next" exercise is simply the first one without a video_key. No state file
@@ -156,17 +156,17 @@ class Supabase:
             fail("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set in .env")
         self.auth = {"Authorization": f"Bearer {self.key}"}
 
-    def object_path(self, exercise_id: str, object_name: str) -> str:
-        return f"{OBJECT_PREFIX}/{exercise_id}/{object_name}"
+    def object_path(self, exercise_slug: str, object_name: str) -> str:
+        return f"{OBJECT_PREFIX}/{exercise_slug}/{object_name}"
 
-    def public_url(self, exercise_id: str, object_name: str) -> str:
-        return f"{self.url}/storage/v1/object/public/{self.bucket}/{self.object_path(exercise_id, object_name)}"
+    def public_url(self, exercise_slug: str, object_name: str) -> str:
+        return f"{self.url}/storage/v1/object/public/{self.bucket}/{self.object_path(exercise_slug, object_name)}"
 
-    def object_size(self, exercise_id: str, object_name: str) -> int | None:
+    def object_size(self, exercise_slug: str, object_name: str) -> int | None:
         """Size of an existing object, or None when it is not there."""
         try:
             response = requests.head(
-                self.public_url(exercise_id, object_name), timeout=20
+                self.public_url(exercise_slug, object_name), timeout=20
             )
         except requests.RequestException:
             return None
@@ -175,8 +175,8 @@ class Supabase:
         length = response.headers.get("Content-Length")
         return int(length) if length else 0
 
-    def upload(self, exercise_id: str, object_name: str, source: Path) -> None:
-        path = self.object_path(exercise_id, object_name)
+    def upload(self, exercise_slug: str, object_name: str, source: Path) -> None:
+        path = self.object_path(exercise_slug, object_name)
         content_type = CONTENT_TYPE_BY_EXT.get(source.suffix.lower(), "video/mp4")
         headers = {**self.auth, "Content-Type": content_type, "x-upsert": "true"}
         with source.open("rb") as handle:
@@ -213,45 +213,46 @@ def run_psql(conn: dict[str, str], sql: str, tuples_only: bool = False) -> str:
 
 
 class Exercise:
-    __slots__ = ("name", "id", "video_key")
+    __slots__ = ("name", "id", "slug", "video_key")
 
-    def __init__(self, name: str, exercise_id: str, video_key: str | None) -> None:
+    def __init__(self, name: str, exercise_id: str, slug: str, video_key: str | None) -> None:
         self.name = name
         self.id = exercise_id
+        self.slug = slug
         self.video_key = video_key
 
 
 def seeder_order() -> list[str]:
-    """Exercise names in the order the seeder declares them."""
+    """Exercise slugs in the order the seeder declares them."""
     if not SEEDER.is_file():
         fail(f"cannot find {SEEDER}")
     source = SEEDER.read_text(encoding="utf-8")
-    names = re.findall(r'create\("([^"]+)"', source)
-    if not names:
-        fail(f"no create(\"...\") calls parsed out of {SEEDER.name}")
-    return names
+    slugs = re.findall(r'create\("[^"]+",\s*"([^"]+)"', source)
+    if not slugs:
+        fail(f"no create(\"name\", \"slug\", ...) calls parsed out of {SEEDER.name}")
+    return slugs
 
 
 def load_exercises(conn: dict[str, str], order: list[str]) -> list[Exercise]:
     output = run_psql(
         conn,
-        "select id, name, coalesce(video_key, '') from exercises",
+        "select id, name, slug, coalesce(video_key, '') from exercises",
         tuples_only=True,
     )
-    by_name: dict[str, Exercise] = {}
+    by_slug: dict[str, Exercise] = {}
     for line in output.splitlines():
         if not line.strip():
             continue
-        exercise_id, name, video_key = line.split("|", 2)
-        by_name[name] = Exercise(name, exercise_id, video_key or None)
+        exercise_id, name, slug, video_key = line.split("|", 3)
+        by_slug[slug] = Exercise(name, exercise_id, slug, video_key or None)
 
-    missing = [name for name in order if name not in by_name]
+    missing = [slug for slug in order if slug not in by_slug]
     if missing:
         fail(
             f"{len(missing)} seeder exercise(s) are not in the database, "
             f"e.g. {', '.join(missing[:3])} — run the seeder first"
         )
-    return [by_name[name] for name in order]
+    return [by_slug[slug] for slug in order]
 
 
 def set_video_key(conn: dict[str, str], exercise_id: str, object_name: str) -> None:
@@ -350,7 +351,7 @@ def command_sync(
     say(f"Checking {len(pending)} exercise(s) without a video_key...")
     with ThreadPoolExecutor(max_workers=8) as pool:
         sizes = list(
-            pool.map(lambda ex: supabase.object_size(ex.id, object_name), pending)
+            pool.map(lambda ex: supabase.object_size(ex.slug, object_name), pending)
         )
 
     adoptable = [
@@ -416,7 +417,7 @@ def command_upload(
     total = len(exercises)
 
     say(f"Exercise:   {target.name}  (seeder #{position})")
-    say(f"Object:     {supabase.object_path(target.id, args.object_name)}")
+    say(f"Object:     {supabase.object_path(target.slug, args.object_name)}")
     say(f"Source:     {source}  ({human_size(size)})")
     if target.video_key:
         say(f"Replacing:  {target.video_key}")
@@ -431,13 +432,13 @@ def command_upload(
             say("aborted")
             return EXIT_ERROR
 
-    supabase.upload(target.id, args.object_name, source)
+    supabase.upload(target.slug, args.object_name, source)
     say("  uploaded")
 
     # The DB must not claim a video that isn't fully there.
     uploaded_size = None
     for attempt in range(5):
-        uploaded_size = supabase.object_size(target.id, args.object_name)
+        uploaded_size = supabase.object_size(target.slug, args.object_name)
         if uploaded_size == size:
             break
         time.sleep(1.5 * (attempt + 1))
@@ -497,7 +498,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         help=f"where to look for videos (default: {DEFAULT_SOURCE_DIR})",
     )
     parser.add_argument(
-        "--bucket", default=DEFAULT_BUCKET, help=f"storage bucket (default: {DEFAULT_BUCKET})"
+        "--bucket",
+        default=None,
+        help=f"storage bucket (default: SUPABASE_STORAGE_BUCKET or {DEFAULT_BUCKET})",
     )
     parser.add_argument(
         "--object-name",
@@ -527,7 +530,8 @@ def main(argv: list[str]) -> int:
     args = parse_args(argv)
     env = load_env(Path(args.env_file).expanduser())
     conn = db_config(env, args.db_url)
-    supabase = Supabase(env, args.bucket)
+    bucket = args.bucket or env.get("SUPABASE_STORAGE_BUCKET") or DEFAULT_BUCKET
+    supabase = Supabase(env, bucket)
 
     exercises = load_exercises(conn, seeder_order())
 

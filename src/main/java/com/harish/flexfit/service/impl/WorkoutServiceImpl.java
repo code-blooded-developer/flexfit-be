@@ -46,6 +46,7 @@ import com.harish.flexfit.repo.WorkoutExerciseRepository;
 import com.harish.flexfit.repo.WorkoutRepository;
 import com.harish.flexfit.repo.WorkoutSetRepository;
 import com.harish.flexfit.service.WorkoutService;
+import com.harish.flexfit.util.ExerciseMediaUrlBuilder;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -67,6 +68,9 @@ public class WorkoutServiceImpl implements WorkoutService {
 
     @Autowired
     private UserProfileRepository userProfileRepository;
+
+    @Autowired
+    private ExerciseMediaUrlBuilder mediaUrlBuilder;
 
     private static final int HISTORY_DAYS = 7;
     private static final int WARMUP_EXERCISE_COUNT = 4;
@@ -314,8 +318,8 @@ public class WorkoutServiceImpl implements WorkoutService {
                         .measurementType(e.getMeasurementType())
                         .phase(e.getCategory())
                         .instructions(e.getInstructions())
-                        .thumbnailKey(e.getThumbnailKey())
-                        .videoKey(e.getVideoKey())
+                        .thumbnailUrl(mediaUrlBuilder.buildThumbnailUrl(e))
+                        .videoUrl(mediaUrlBuilder.buildVideoUrl(e))
                         .build())
                 .toList();
     }
@@ -936,8 +940,8 @@ public class WorkoutServiceImpl implements WorkoutService {
                 .targetDurationSeconds(we.getTargetDurationSeconds())
                 .notes(we.getNotes())
                 .instructions(e.getInstructions())
-                .thumbnailKey(e.getThumbnailKey())
-                .videoKey(e.getVideoKey())
+                .thumbnailUrl(mediaUrlBuilder.buildThumbnailUrl(e))
+                .videoUrl(mediaUrlBuilder.buildVideoUrl(e))
                 .sets(setResponses)
                 .build();
     }

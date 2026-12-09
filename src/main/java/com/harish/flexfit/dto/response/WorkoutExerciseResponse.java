@@ -29,7 +29,7 @@ public class WorkoutExerciseResponse {
     private Integer targetDurationSeconds;
     private String notes;
     private String instructions;
-    private String thumbnailKey;
-    private String videoKey;
+    private String thumbnailUrl;
+    private String videoUrl;
     private List<WorkoutSetResponse> sets;
 }

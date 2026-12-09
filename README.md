@@ -168,12 +168,14 @@ scripts/
 Demo videos live in the public Supabase Storage bucket `exercise-media`:
 
 ```
-exercise-media/exercises/<exerciseId>/video-v1.mp4
+exercise-media/exercises/<slug>/video-v1.mp4
 ```
 
-`<exerciseId>` is the library exercise id, and `exercises.video_key` stores the
-object name (`video-v1.mp4`). Rows with a null `video_key` have no demo yet — the
-client skips the request and renders the muscle emoji instead.
+`<slug>` is the stable exercise slug (fixed even if the display name changes),
+and `exercises.video_key` stores the object name (`video-v1.mp4`). The API
+combines `SUPABASE_URL`, `SUPABASE_STORAGE_BUCKET`, `slug`, and `video_key` to
+return `videoUrl` (and `null` when no demo is set yet — the client skips the
+request and renders the muscle emoji instead).
 
 Videos are uploaded one at a time with `scripts/upload-exercise-video.py`, which
 walks `ExerciseSeeder.java` top to bottom and targets the first exercise without a
