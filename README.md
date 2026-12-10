@@ -154,11 +154,14 @@ src/main/java/com/harish/flexfit/
 ├── security/                     # JWT utilities, auth filter, and UserDetailsService
 ├── seeder/                       # Database seeders (EquipmentSeeder, ExerciseSeeder)
 ├── service/                      # Business logic interfaces & implementations
-├── util/                         # Unit conversion helpers (kg/lbs, cm/inches)
+├── util/                         # Unit conversion & exercise media URL helpers
 └── validator/                    # Custom validation annotations and validators
 
 scripts/
 └── upload-exercise-video.py      # Uploads exercise demo videos to Supabase Storage
+
+.github/workflows/
+└── deploy.yml                    # Builds Docker image, pushes to Docker Hub, triggers Render
 ```
 
 ---
@@ -174,8 +177,9 @@ exercise-media/exercises/<slug>/video-v1.mp4
 `<slug>` is the stable exercise slug (fixed even if the display name changes),
 and `exercises.video_key` stores the object name (`video-v1.mp4`). The API
 combines `SUPABASE_URL`, `SUPABASE_STORAGE_BUCKET`, `slug`, and `video_key` to
-return `videoUrl` (and `null` when no demo is set yet — the client skips the
-request and renders the muscle emoji instead).
+return full public `videoUrl` (and `thumbnailUrl`) values, or `null` when no
+demo is set yet — the client skips the request and renders the muscle emoji
+instead.
 
 Videos are uploaded one at a time with `scripts/upload-exercise-video.py`, which
 walks `ExerciseSeeder.java` top to bottom and targets the first exercise without a
@@ -210,11 +214,27 @@ are read from `.env`; pass `--db-url` to write to a deployed database.
 | `JWT_ACCESS_TOKEN_EXPIRATION` | Access token validity in milliseconds | `1800000` (30 minutes) |
 | `JWT_REFRESH_TOKEN_EXPIRATION` | Refresh token validity in milliseconds | `604800000` (7 days) |
 | `APP_CORS_ALLOWED_ORIGINS` | Comma-separated allowed CORS origins | `http://localhost:3000` |
-| `SUPABASE_URL` | Supabase project URL, used by the exercise media upload script | `https://<project>.supabase.co` |
-| `SUPABASE_SERVICE_ROLE_KEY` | Service-role key for Storage writes. Server-side only — never expose it to a client | *(Required for uploads)* |
+| `SUPABASE_URL` | Supabase project URL, used by the API (`videoUrl`/`thumbnailUrl`) and upload script | `https://<project>.supabase.co` |
+| `SUPABASE_STORAGE_BUCKET` | Supabase Storage bucket for exercise media | `exercise-media` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Service-role key for Storage writes (upload script only — never expose to a client) | *(Required for uploads)* |
+
+---
+
+## Deployment (Docker & Render CI/CD)
+
+The service is containerized with `Dockerfile` (`eclipse-temurin:21-jre-alpine` running `target/flexfit-0.0.1-SNAPSHOT.jar`).
+
+Pushing to `main` (or triggering **Actions → Build and Deploy to Render** manually) runs `.github/workflows/deploy.yml`, which:
+1. Builds the JAR with `./mvnw -B clean package -DskipTests`.
+2. Builds a `linux/amd64` Docker image and pushes `:latest` and `:<commit-sha>` to Docker Hub.
+3. Calls the Render Deploy Hook to roll out the new image.
+
+Required GitHub repository secrets/variables:
+- **Secrets:** `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`, `RENDER_DEPLOY_HOOK_URL`
+- **Variable (optional):** `DOCKERHUB_REPO` (defaults to `flexfit`)
 
 ---
 
 ## License
 
-Unlicensed — Private Project.
+Licensed under the [MIT License](LICENSE).

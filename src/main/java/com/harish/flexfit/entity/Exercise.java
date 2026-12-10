@@ -40,7 +40,7 @@ public class Exercise {
     @Column(nullable = false, unique = true)
     private String name;
 
-    @Column(nullable = false, unique = true, updatable = false)
+    @Column(unique = true, updatable = false)
     private String slug;
 
     @Enumerated(EnumType.STRING)

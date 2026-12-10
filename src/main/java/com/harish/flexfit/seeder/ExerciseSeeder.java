@@ -1,12 +1,15 @@
 package com.harish.flexfit.seeder;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
 import com.harish.flexfit.entity.Equipment;
@@ -30,6 +33,9 @@ public class ExerciseSeeder implements CommandLineRunner {
 
     @Autowired
     private EquipmentRepository equipmentRepository;
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
 
     @Override
     public void run(String... args) {
@@ -3190,7 +3196,13 @@ public class ExerciseSeeder implements CommandLineRunner {
             exercise.setEquipments(eqList);
         });
 
-        Map<String, Exercise> existingBySlug = exerciseRepository.findAll().stream()
+        List<Exercise> existingAll = exerciseRepository.findAll();
+        backfillMissingSlugs(existingAll, exercises);
+        if (existingAll.stream().anyMatch(e -> e.getSlug() == null || e.getSlug().isBlank())) {
+            existingAll = exerciseRepository.findAll();
+        }
+
+        Map<String, Exercise> existingBySlug = existingAll.stream()
                 .collect(Collectors.toMap(Exercise::getSlug, e -> e));
 
         List<Exercise> toSave = new ArrayList<>();
@@ -3222,6 +3234,37 @@ public class ExerciseSeeder implements CommandLineRunner {
         exerciseRepository.saveAll(toSave);
 
         log.info("Exercises seeded successfully");
+    }
+
+    private void backfillMissingSlugs(List<Exercise> existingRows, List<Exercise> seededExercises) {
+        Map<String, String> slugByName = seededExercises.stream()
+                .collect(Collectors.toMap(Exercise::getName, Exercise::getSlug));
+
+        boolean backfilled = false;
+        for (Exercise row : existingRows) {
+            if (row.getSlug() == null || row.getSlug().isBlank()) {
+                String slug = slugByName.getOrDefault(row.getName(), slugify(row.getName()));
+                jdbcTemplate.update(
+                        "UPDATE exercises SET slug = ? WHERE id = ? AND (slug IS NULL OR slug = '')",
+                        slug, row.getId());
+                backfilled = true;
+            }
+        }
+
+        if (backfilled) {
+            jdbcTemplate.execute("ALTER TABLE exercises ALTER COLUMN slug SET NOT NULL");
+            log.info("Backfilled missing exercise slugs and enforced NOT NULL");
+        }
+    }
+
+    private static String slugify(String name) {
+        String normalized = Normalizer.normalize(name, Normalizer.Form.NFKD)
+                .replaceAll("\\p{M}", "")
+                .toLowerCase(Locale.ROOT)
+                .replaceAll("['’]", "")
+                .replaceAll("[^a-z0-9]+", "-")
+                .replaceAll("^-+|-+$", "");
+        return normalized;
     }
 
     private Exercise create(String name,
