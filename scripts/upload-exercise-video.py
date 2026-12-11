@@ -31,6 +31,9 @@ Usage
     scripts/upload-exercise-video.py --exercise "Bench Press" clip.mp4
         Upload to one named exercise.
 
+    scripts/upload-exercise-video.py --skip 1
+        Skip the first pending exercise and upload to the next one.
+
 Credentials come from the backend .env (SUPABASE_URL,
 SUPABASE_SERVICE_ROLE_KEY, SPRING_DATASOURCE_*). Override the database with
 --db-url when you need to write to a deployed instance.
@@ -319,7 +322,7 @@ def pick_source(explicit: str | None, source_dir: Path) -> Path:
 # ── Commands ──────────────────────────────────────────────────────────────────
 
 
-def print_status(exercises: list[Exercise], count: int) -> None:
+def print_status(exercises: list[Exercise], count: int, skip: int = 0) -> None:
     done = sum(1 for exercise in exercises if exercise.video_key)
     total = len(exercises)
     pending = [exercise for exercise in exercises if not exercise.video_key]
@@ -330,8 +333,14 @@ def print_status(exercises: list[Exercise], count: int) -> None:
         say("All exercises have a video.")
         return
 
-    say(f"Next {min(count, len(pending))} in seeder order:")
-    for index, exercise in enumerate(pending[:count], start=1):
+    remaining = pending[skip:]
+    if not remaining:
+        say(f"No pending exercises left after skipping {skip} ({len(pending)} pending total).")
+        return
+
+    suffix = f" (after skipping {skip})" if skip else ""
+    say(f"Next {min(count, len(remaining))} in seeder order{suffix}:")
+    for index, exercise in enumerate(remaining[:count], start=1):
         position = exercises.index(exercise) + 1
         say(f"  {index}. {exercise.name}  (seeder #{position})")
 
@@ -385,6 +394,8 @@ def command_upload(
     args: argparse.Namespace,
 ) -> int:
     if args.exercise:
+        if args.skip:
+            fail("--skip cannot be combined with --exercise")
         match = next(
             (ex for ex in exercises if ex.name.lower() == args.exercise.lower()), None
         )
@@ -404,7 +415,12 @@ def command_upload(
         if not pending:
             say("All exercises have a video.")
             return EXIT_NOTHING_TO_DO
-        target = pending[0]
+        if args.skip >= len(pending):
+            fail(
+                f"cannot skip {args.skip} pending exercise(s) — "
+                f"only {len(pending)} remaining"
+            )
+        target = pending[args.skip]
         position = exercises.index(target) + 1
 
     source = pick_source(args.file, Path(args.source_dir).expanduser())
@@ -492,6 +508,13 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         help="how many upcoming exercises --status lists (default: 3)",
     )
     parser.add_argument(
+        "--skip",
+        type=int,
+        default=0,
+        metavar="N",
+        help="skip the first N pending exercises in seeder order (default: 0)",
+    )
+    parser.add_argument(
         "--source-dir",
         default=str(DEFAULT_SOURCE_DIR),
         metavar="DIR",
@@ -528,6 +551,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 
 def main(argv: list[str]) -> int:
     args = parse_args(argv)
+    if args.skip < 0:
+        fail("--skip must be 0 or greater")
     env = load_env(Path(args.env_file).expanduser())
     conn = db_config(env, args.db_url)
     bucket = args.bucket or env.get("SUPABASE_STORAGE_BUCKET") or DEFAULT_BUCKET
@@ -536,7 +561,7 @@ def main(argv: list[str]) -> int:
     exercises = load_exercises(conn, seeder_order())
 
     if args.status:
-        print_status(exercises, args.count)
+        print_status(exercises, args.count, args.skip)
         return EXIT_OK
 
     if args.sync:
